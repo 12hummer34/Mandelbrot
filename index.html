@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mandelbrot Activity Map (WASM)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Mandelbrot-basierte Activity Map</h1>
+      <p>WebAssembly Frontend-Prototyp mit Live-Decay-Hotspots</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <label>
+          Halbwertszeit (Sekunden)
+          <input id="halfLife" type="range" min="30" max="7200" value="900" step="30" />
+        </label>
+        <label>
+          Mandelbrot-Detail
+          <input id="maxIter" type="range" min="20" max="400" value="120" step="10" />
+        </label>
+        <button id="addPulse">Aktivität hinzufügen</button>
+      </section>
+
+      <canvas id="mapCanvas" width="1024" height="576"></canvas>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
