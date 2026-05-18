@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MandelMap Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>MandelMap – Fraktaler Karten-Prototyp</h1>
+    <p>
+      Teile Ereignisse weltweit: Je mehr Aktivität, desto stärker leuchten die Bereiche
+      auf der Mandelbrot-Welt.
+    </p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label>
+        Inhalt teilen:
+        <input id="contentInput" type="text" maxlength="120" placeholder="z. B. Konzert startet jetzt" />
+      </label>
+      <label>
+        Effekt-Stärke
+        <input id="strengthInput" type="range" min="1" max="10" value="5" />
+      </label>
+      <button id="postBtn">Ereignis posten</button>
+      <button id="autoBtn">Auto-Feed starten</button>
+      <p class="hint">Klicke im Mandelbrot-Bild auf eine Position, um den Ort zu wählen.</p>
+    </section>
+
+    <section class="map-wrapper">
+      <canvas id="mapCanvas" width="960" height="540" aria-label="Mandelbrot Weltkarte"></canvas>
+      <div class="legend">
+        <span>Wenig Aktivität</span>
+        <div class="gradient"></div>
+        <span>Viel Aktivität</span>
+      </div>
+    </section>
+
+    <section class="feed">
+      <h2>Live-Feed</h2>
+      <ul id="feedList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
